@@ -1,0 +1,12 @@
+random catalysts: largest bound/error = 0.3284 (must not exceed 1)
+Cantor m=2 l=1: bound 2.550e-13, error 2.167e-07
+Cantor m=2 l=2: bound 9.549e-16, error 2.167e-07
+Cantor m=3 l=1: bound 2.671e-03, error 4.189e-03
+Cantor m=3 l=2: bound 6.958e-07, error 4.189e-03
+Cantor m=5 l=1: bound 2.062e-03, error 4.062e-03
+Cantor m=5 l=2: bound 2.175e-06, error 4.062e-03
+Cantor limit rank 3 (one block, exact): 0.0041891
+Cantor limit rank 33 (one block, exact): 0.0009961
+Cantor limit rank 129 (one block, exact): 0.0002709
+Cantor limit rank 513 (one block, exact): 0.0000693
+Cantor limit rank 2049 (one block, exact): 0.0000174

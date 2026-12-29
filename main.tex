@@ -1,0 +1,802 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,graphicx,placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Embezzlement of entanglement near a Hagedorn temperature},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=3em
+\raggedbottom
+
+\title[Embezzlement near a Hagedorn temperature]{\LARGE\linespread{1.18}\selectfont\bfseries Embezzlement of entanglement near a Hagedorn temperature\endgraf}
+\author[]{Yitzchak Shmalo}
+\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}. Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P40; Secondary 11M06, 81P45, 81T30, 82B10}
+\keywords{Embezzlement of entanglement, thermofield double, Hagedorn temperature, primon gas, Bost--Connes system, divisor function}
+
+\pagestyle{plain}
+\begin{document}
+
+\begin{abstract}
+A thermofield double purifies a thermal state. We ask what it can do as a catalyst for embezzlement of entanglement,
+with local unitaries, when the temperature rises to a Hagedorn point, where the number of levels below $E$ grows like
+$e^{E}E^{k-1}$. A bound valid for every catalyst shows that singularities of the partition function on the line
+$\operatorname{Re}\beta=1$ which are as strong as the one at $\beta=1$ are obstructions. If the growth has a periodic
+factor with smallest period $h$, the error tends to an explicit limit, which vanishes exactly when every eigenvalue of
+the target is a power of $e^{-h}$. So a spectrum built on a Cantor set embezzles Bell pairs and never a maximally entangled pair of qutrits.
+When the factor is constant every target of finite rank is embezzled, and we find the exact rate with
+$\epsilon=\beta-1$: for a counting law $Ce^{E}E^{k-1}(1+b/E+O(E^{-2}))$ it is of order $\epsilon^{k}$ for $0<k<2$, $\epsilon^{2}\ln(1/\epsilon)$ for $k=2$, and
+$(1+o(1))S^{2}\epsilon^{2}/8(k-2)$ for $k>2$, where $S$ is the entropy of the target. For the primon gas, whose
+partition function is the Riemann zeta function, it is linear in $\beta-1$. The obstructions hold for local unitaries alone: with classical communication every one of these
+families embezzles every state.
+\end{abstract}
+
+\date{29 December 2026}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Embezzlement of entanglement, found by van Dam and Hayden \cite{vDH03}, is the following. Two parties share a large
+entangled state. Using only local unitaries, with no communication, they take a second entangled state out of it,
+and the large state is left almost unchanged. It is possible to any accuracy, but only with catalysts whose entanglement
+spectrum is spread over many scales \cite{LTW13,LW14,ZTG24}. In the language of operator algebras the states that
+can embezzle everything live on factors of type $\mathrm{III}_1$ \cite{vLSWW24}; the ground states of critical free fermion chains are an example \cite{vLSW24}.
+
+A natural place where an entanglement spectrum spreads out is a thermal state near a Hagedorn temperature, where the
+partition function stops converging because the number of states grows exponentially with the energy. Such growth was
+found by Hagedorn in hadron physics \cite{Hag65}. It occurs in string theory and in large $N$ gauge theories
+\cite{Sun00,AMMPV04}. It also occurs in arithmetic, in the ``primon gas'' whose energies are $\ln n$ and whose partition
+function is $\zeta(\beta)$ \cite{Jul90,Spe90,BC95}. We ask how fast the thermofield double of such a system turns into
+an embezzler as the temperature approaches the critical one.
+
+We prove two answers. Whether the state embezzles at all depends on the oscillations of the number of states, that is, on the other singularities of the partition function on the line $\operatorname{Re}\beta=1$; we settle the cases of periodic oscillation and of none. If there are none and the power $k-1$ of the energy in front of the exponential has $k\ge0$, the error tends to zero
+for every target of finite rank. When the counting law is accurate to a relative error $O(1/E)$ and $k>0$, the rate is
+set by $k$. It is the quantity that also decides the order of the singularity, $Z(\beta)\sim C\,\Gamma(k)(\beta-1)^{-k}$.
+The error behaves like $(\beta-1)^{k}$ for $0<k<2$, and for $k\ge2$ like $(\beta-1)^{2}$ with a logarithm at $k=2$; for $k\ge2$ the hypothesis (H1) alone gives only the upper bound. Two states whose entanglement spectra have the same variance can therefore have errors of
+different orders.
+
+\subsection*{Earlier work}
+The catalyst with $p_r\propto1/r$, cut off at $r\le n$, is van Dam and Hayden's \cite{vDH03}. With classical communication
+the embezzling families are characterised in \cite{ZTG24}; without it, properties and examples are in \cite{LW14}.
+\cite{LTW13} lets several parties exchange one state for another, and \cite{CLP17} shows that embezzlement cannot be
+perfect in a tensor product, even in infinite dimension. The
+classification of embezzling states of von Neumann algebras \cite{vLSWW24} says which limits embezzle, not how fast a
+family approaches them. Local chaotic evolution was recently found to pass through states whose spectrum spreads
+over many scales of rank, enough to embezzle with classical communication, though it does not approach the $1/r$ law
+\cite{KOPAI26}. The variance of $-\ln p$ is the capacity of entanglement \cite{dBJKV19}. The best catalyst of a
+given rank is found in \cite{Sh26a}, and the sum $c_m$ that appears below for the primon gas belongs to the cut-off
+catalyst $p_r\propto1/r$ compared there. For thermofield doubles with many copies or large volume, \cite{Sh26b} shows
+that evenly spaced values of $-\ln p$ keep the error away from zero, under a condition on how the weights vary and for targets not matched to the spacing \cite[Theorem~1.1]{Sh26b}, and that a widening
+spectrum with a Gaussian profile gives the error $S^2/8\,\mathrm{Var}$ at leading order for independent copies \cite[Theorem~5.1(b)]{Sh26b}, and that value is a lower bound for every state whose capacity of entanglement tends to infinity \cite[Proposition~5.4]{Sh26b}.
+The regime of this paper is different: one system, a temperature approaching a singular point, and a level
+distribution that tends to a Gamma law. Theorem~\ref{thm:criterion} and the rates of
+Theorem~\ref{thm:main} are, as far as we know, new; Proposition~\ref{prop:lattice} is a short form of the known
+obstruction.
+
+\subsection*{Setting}
+Let $H$ be a self-adjoint operator with discrete spectrum $E_1\le E_2\le\cdots$\phantomsection\label{def:H}, listed
+with multiplicity, and let $N(E)=\#\{r:E_r\le E\}$\phantomsection\label{def:N}. Here $\#$ counts the elements of a set, and $a\sim b$ means that $a/b$ tends to $1$. Units are chosen so that the
+Hagedorn point is at inverse temperature $1$. For $\beta=1+\epsilon$\phantomsection\label{def:eps} with $\epsilon>0$
+put $Z=\sum_r e^{-\beta E_r}$\phantomsection\label{def:Z}, $p_r=e^{-\beta E_r}/Z$\phantomsection\label{def:p}, and
+\[
+\Phi_\beta=\sum_r\sqrt{p_r}\,|r\rangle_A|r\rangle_B .
+\]
+The \emph{target} is a state with Schmidt probabilities $\mu_1,\dots,\mu_m>0$, $m\ge2$, $\sum\mu_j=1$
+\phantomsection\label{def:mu}, and entropy $S=-\sum_j\mu_j\ln\mu_j$\phantomsection\label{def:S}. Its best
+embezzlement overlap is
+\[
+F=\sup_{U,V}\bigl|\langle \Phi_\beta\otimes\varphi_\mu|\,U\otimes V\,|\Phi_\beta\otimes 11\rangle\bigr| ,
+\]
+the supremum over unitaries of each side, and $1-F$\phantomsection\label{def:F} is the \emph{error}. The Schmidt
+probabilities of $\Phi_\beta\otimes|11\rangle$ are the $p_r$, and those of $\Phi_\beta\otimes\varphi_\mu$ are the
+products $p_i\mu_j$; let $q_1\ge q_2\ge\cdots$\phantomsection\label{def:q} be the products arranged in decreasing
+order. By von Neumann's trace inequality \cite{vDH03,ZTG24},
+\begin{equation}\label{eq:sorted}
+F=\sum_r\sqrt{p_rq_r},\qquad 1-F=\frac12\sum_r\bigl(\sqrt{p_r}-\sqrt{q_r}\bigr)^2 .
+\end{equation}
+
+\subsection*{Results}
+We use two forms of the counting hypothesis, with constants $C>0$, $k$ and $b$\phantomsection\label{def:Ck}:
+\begin{align}
+N(E)&=Ce^{E}E^{k-1}\bigl(1+O(1/E)\bigr),\tag{H1}\label{H1}\\
+N(E)&=Ce^{E}E^{k-1}\bigl(1+b/E+O(E^{-2})\bigr).\tag{H2}\label{H2}
+\end{align}
+
+The first theorem is proved in Section~\ref{sec:proof}.
+
+\begin{thm}\label{thm:main}
+Assume \eqref{H1} and let $\epsilon\to0$.
+\begin{enumerate}
+\item[(a)] If $k>0$ then $Z=(1+o(1))\,C\Gamma(k)\epsilon^{-k}$, and the variance of $-\ln p_r$ under $p$ is
+$(1+o(1))\,k\epsilon^{-2}$. If $k=0$ then $Z=(1+o(1))\,C\ln(1/\epsilon)$.
+\item[(b)] If $k<2$ then $Z\cdot(1-F)\to W$, where
+\[
+W=\frac12\sum_r\bigl(e^{-E_r/2}-\sqrt{v_r}\bigr)^2 ,
+\]
+$v_1\ge v_2\ge\cdots$\phantomsection\label{def:W} being the products $e^{-E_i}\mu_j$ in decreasing order, and
+$0<W<\infty$.
+\end{enumerate}
+Assume \eqref{H2}.
+\begin{enumerate}
+\item[(c)] If $k=2$ then $1-F=(1+o(1))\,\dfrac{S^2}{8}\,\epsilon^2\ln\dfrac1\epsilon$.
+\item[(d)] If $k>2$ then $1-F=(1+o(1))\,\dfrac{S^2\epsilon^2}{8(k-2)}$.
+\end{enumerate}
+\end{thm}
+
+So for $0<k<2$ the error is $(1+o(1))\,W\epsilon^k/C\Gamma(k)$. The constant $W$ involves the whole spectrum, the low
+levels included, while for $k\ge2$ only the high levels and the entropy of the target enter. Since the variance in (a)
+is $k/\epsilon^2$, part (d) can also be read as $1-F=(1+o(1))\frac{k}{k-2}\cdot\frac{S^2}{8\,\mathrm{Var}}$.
+
+The constant in (d) has a simple meaning. The Gamma law of shape $k$ has Fisher information $1/(k-2)$ with respect
+to a shift, so (d) says $1-F\approx\frac{S^2}{8}\epsilon^2/(k-2)$: the cost of a shift of size $S$ of a profile of
+width $1/\epsilon$. The same reading with a Gaussian profile gives $S^2/8\,\mathrm{Var}$, and for $k\le2$ the Fisher
+information is infinite, which is where the other regimes begin.
+
+The second result shows that the counting hypothesis cannot be replaced by the bare statement that the number of states
+grows exponentially.
+
+\begin{prop}\label{prop:lattice}
+Suppose that all eigenvalues of $H$ lie in $a+h\mathbb Z$\phantomsection\label{def:lattice} with $h>0$, and let
+$\beta$ be any number with $Z<\infty$. Let $d_j=\operatorname{dist}\bigl(\beta^{-1}\ln(1/\mu_j),h\mathbb Z\bigr)$.
+Then
+\[
+1-F\ge\tfrac12\sum_j\mu_j\bigl(1-e^{-\beta d_j/2}\bigr)^2 .
+\]
+\end{prop}
+
+For a flat target of rank two and $h>\ln2$ the right side is positive for all $\beta$ near $1$, whatever the
+multiplicities are. No matter how close to the Hagedorn point, such a system does not embezzle a Bell pair.
+
+For the first question, whether the error tends to zero at all, the basic tool is a bound that holds for every catalyst
+and every target.
+
+\begin{thm}\label{thm:bound}
+Let $p_r$ be the Schmidt probabilities of any bipartite pure state, $\mu$ those of the target (both of finite or
+countable rank), and $F$ the best overlap \eqref{eq:sorted}. Then for every real $s$\phantomsection\label{def:s}
+\begin{equation}\label{eq:bound}
+\Bigl|\sum_rp_r^{1+is}\Bigr|\cdot\Bigl|1-\sum_j\mu_j^{1+is}\Bigr|\le2\sqrt{2(1+s^2)(1-F)}.
+\end{equation}
+For the thermofield double the first factor equals $|Z(\beta+i\beta s)|/Z(\beta)$.
+\end{thm}
+
+So a real number $\tau\ne0$\phantomsection\label{def:tau} with $\liminf_{\beta\downarrow1}|Z(\beta+i\tau)|/Z(\beta)>0$
+forbids every target that does not satisfy $\mu_j^{i\tau}=1$ for all $j$. If there are two such numbers with an
+irrational ratio, the family embezzles no entangled state at all. The sum $\sum p_r^{1+is}$ is the trace of the
+$(1+is)$th power of the reduced state. It is multiplicative under tensor products, and the proof uses nothing else. For
+infinite tensor products of matrix algebras the times $t$ at which these traces have modulus close enough to one are
+what defines the invariant $T$ of Connes \cite{Con73}; an invariant of the same kind was studied for such products by
+Araki and Woods \cite{AW68}. The invariant $T$ does not fix the type of the factor. Theorem
+\ref{thm:bound} is a finite-size statement of the same kind.
+
+The bound is complete when the oscillation of the counting function is periodic. Suppose that for some $k\ge0$, $h>0$\phantomsection\label{def:h} and a nondecreasing function
+$\mathsf M>0$\phantomsection\label{def:Msf} with $\mathsf M(t+h)=e^h\mathsf M(t)$,
+\begin{equation}\tag{P}\label{P}
+\frac{N(t+nh)}{e^{nh}(nh)^{k-1}}\to\mathsf M(t)\qquad(n\to\infty)
+\end{equation}
+at every point of continuity of $\mathsf M$. Put $\mathsf M_q(t)=\sum_j\mathsf M(t+\ln\mu_j)$, let
+$\mathsf Q(u)=\inf\{t:\mathsf M(t)\ge u\}$ and $\mathsf Q_q$\phantomsection\label{def:Qsf} be the inverse functions,
+and let $G(t)=e^{-t}\mathsf M(t)$, which has period $h$, with Fourier coefficients $\widehat G(\ell)$
+\phantomsection\label{def:G2}.
+
+\begin{thm}\label{thm:criterion}
+Under \eqref{P}, as $\beta\downarrow1$ the error tends to
+\begin{equation}\label{eq:L}
+\mathsf L=\frac{\int_1^{e^h}\bigl(e^{-\mathsf Q(u)/2}-e^{-\mathsf Q_q(u)/2}\bigr)^2du}
+{2\int_1^{e^h}e^{-\mathsf Q(u)}du}.
+\end{equation}
+If $G$ is constant then $\mathsf L=0$. If $G$ is not constant and $h$ is its smallest period, then $\mathsf L=0$ if and
+only if every $\mu_j$ is an integer power of $e^{-h}$.
+\end{thm}
+
+For $k>0$ a nonzero coefficient $\widehat G(\ell)$ means that $Z(s)$ grows like $(\operatorname{Re}s-1)^{-k}$ as $s$
+approaches $1+2\pi i\ell/h$ from the right along the horizontal line. These
+are the complex dimensions of fractal geometry \cite{LvF13}. The theorem says that the catalyst behaves like a
+factor of type $\mathrm{III}_\lambda$ with $\lambda=e^{-h}$: it gives up exactly the targets whose eigenvalues are powers
+of $\lambda$. All of this changes if the parties may throw systems away or talk to each other
+(Proposition~\ref{prop:comm}).
+
+\begin{cor}\label{cor:tauber}
+If $N(E)=(C+o(1))e^{E}E^{k-1}$ with $k\ge0$, then the thermofield double embezzles every target of finite rank. This
+holds in particular if, for some $k>0$, $Z(s)=g(s)(s-1)^{-k}+f(s)$ with $g,f$ analytic in a neighbourhood of
+$\operatorname{Re}s\ge1$ and $g(1)\ne0$.
+\end{cor}
+
+\subsection*{Plan}
+\begin{center}
+\begin{tabular}{@{}l p{0.45\linewidth} p{0.36\linewidth}@{}}
+\toprule
+Section & Contents & Uses\\
+\midrule
+\ref{sec:idea} & the level shift and the heuristic & the sorted formula \eqref{eq:sorted}\\
+\ref{sec:proof} & proof of Theorem~\ref{thm:main} & \eqref{H1}, \eqref{H2}, partial summation\\
+\ref{sec:lattice} & Proposition~\ref{prop:lattice} and the case $k<0$ & \eqref{eq:sorted} only\\
+\ref{sec:poles} & Theorems~\ref{thm:bound} and \ref{thm:criterion}, communication & \eqref{eq:sorted}, blocks of ranks\\
+\ref{sec:examples} & zeta, divisor and Yang--Mills examples & the three statements above\\
+\ref{sec:comp} & how the numbers are computed; figures & Newton iteration, staircase merge\\
+\ref{sec:experiment} & a finite version on qubits & \eqref{eq:sorted}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f01}
+\caption{The model spectra used in the computations: $e^{-E_r}$ against the rank $r$, where $E_r$ solves
+$e^{E}((E+c)/c)^{k-1}=r$ with $c=\max(k,1)$. They satisfy \eqref{H2}. Smaller $k$ puts more weight on low ranks.}\label{fig:f01}\end{figure}
+
+\section{The idea}\label{sec:idea}
+
+Formula \eqref{eq:sorted} compares two decreasing sequences rank by rank. The first is the spectrum of the catalyst.
+The second is the spectrum of catalyst and target together. Figure~\ref{fig:f02} shows both for the primon gas and a
+Bell pair: the second sequence is a staircase with steps twice as long and half as high.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f02}
+\caption{The two sequences compared in \eqref{eq:sorted}, for the primon gas at $\beta=1.1$ and a flat target of rank
+two.}\label{fig:f02}\end{figure}
+
+It is convenient to read the comparison in energies. Write $q_r=e^{-\beta G_r}/Z$. Then
+$G_1\le G_2\le\cdots$\phantomsection\label{def:G} is the increasing rearrangement of the numbers
+$E_i+\beta^{-1}\ln(1/\mu_j)$, whose counting function is
+\[
+N_q(E)=\sum_{j=1}^m N\bigl(E+\beta^{-1}\ln\mu_j\bigr)\phantomsection\label{def:Nq}.
+\]
+The shift $\delta_r=G_r-E_r$\phantomsection\label{def:delta} is the horizontal distance between the graphs of $N$ and
+$N_q$ at height $r$, and $\ln(q_r/p_r)=-\beta\delta_r$. So the error is
+\begin{equation}\label{eq:shift}
+1-F=\frac12\sum_r p_r\bigl(1-e^{-\beta\delta_r/2}\bigr)^2 .
+\end{equation}
+Embezzlement is good when the shift is small on the levels that carry the weight. Near the Hagedorn point the weight
+sits at energies of order $1/\epsilon$, and there the shift is small for two reasons that compete:
+\begin{equation}\label{eq:heur}
+\ln\frac{q_r}{p_r}\approx S\Bigl(\epsilon-\frac{k-1}{E_r}\Bigr).
+\end{equation}
+The first term is there because $\beta$ is not yet $1$; the second because the density of states is not a pure
+exponential. Both are of size $\epsilon$ at typical energies, which gives an error of order $\epsilon^2$. For $k<2$ the
+second term wins: its square, averaged over the thermal weight, is dominated by the lowest levels and is then only
+suppressed by the normalisation $1/Z\sim\epsilon^k$.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f03}
+\caption{$\ln(q_r/p_r)$ against the level $E_r$ at $\epsilon=0.05$, flat target of rank two, for $k=1$ and $k=3$, with
+the approximation \eqref{eq:heur} (there $k-1$ over $E+c$).}\label{fig:f03}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f04}
+\caption{The counting functions $N$ and $N_q$ for $k=3$, $\beta=1.05$, and the shift $\delta$ at one height.}\label{fig:f04}\end{figure}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Throughout, $E_0\ge1$\phantomsection\label{def:Ezero} is a fixed large number and constants do not depend on
+$\epsilon\in(0,1]$.
+
+\subsection*{Partition function and moments}
+For $E\ge E_0$ we have $\sum_{E_r\le E}1=N(E)$, so for a smooth $f$ the sum $\sum_r f(E_r)$ over levels above $E_0$
+is, after an integration by parts, $-\int_{E_0}^\infty N(E)f'(E)\,dE$ plus a bounded boundary term. With
+$f(E)=e^{-\beta E}E^{-n}$ and \eqref{H1} this gives, for $s=k-n$,
+\begin{equation}\label{eq:moments}
+\sum_{E_r\ge E_0}\frac{e^{-\beta E_r}}{E_r^{\,n}}=
+\begin{cases}(1+o(1))\,C\,\Gamma(s)\,\epsilon^{-s}, & s>0,\\
+(1+o(1))\,C\ln(1/\epsilon), & s=0,\\
+O(1), & s<0.\end{cases}
+\end{equation}
+Part (a) follows from $n=0,-1,-2$: under $p$ the variable $\epsilon E$ converges in law to the Gamma law with shape
+$k$, and $-\ln p_r=\beta E_r+\ln Z$.
+
+\subsection*{The shift}
+The hypothesis also controls ties and gaps: since the main term is continuous,
+$N(E_r)=r\,(1+\eta_r)$ with $\eta_r=O(1/E_r)$ under \eqref{H1} and $\eta_r=O(E_r^{-2})$ under \eqref{H2}, and the same
+holds for $N_q$ at $G_r$. Put $M=\sum_j\mu_j^{1/\beta}$\phantomsection\label{def:M}; then
+$\ln M=\epsilon S+O(\epsilon^2)$.
+
+\begin{lem}\label{lem:shift}
+Under \eqref{H1}, $\delta_r=O(\epsilon+1/E_r)$. Under \eqref{H2},
+\begin{equation}\label{eq:star}
+\ln\frac{q_r}{p_r}=-\beta\delta_r=S\Bigl(\epsilon-\frac{k-1}{E_r}\Bigr)+O\bigl((\epsilon+1/E_r)^2\bigr).
+\end{equation}
+\end{lem}
+\begin{proof}
+The equation $N_q(G_r)=r(1+\eta'_r)$ and $N(E_r)=r(1+\eta_r)$ show that $\delta_r$ is bounded. Write $E=E_r$ and
+$\tau_j=\delta_r+\beta^{-1}\ln\mu_j$, so that $\sum_jN(E+\tau_j)/N(E)=1+O(\eta)$. Under \eqref{H1},
+$N(E+\tau)/N(E)=e^{\tau}(1+O(1/E))$ for bounded $\tau$, so $e^{\delta_r}M=1+O(1/E)$, which gives the first claim.
+Under \eqref{H2},
+\[
+\frac{N(E+\tau)}{N(E)}=e^{\tau}\Bigl(1+\frac{(k-1)\tau}{E}+O(E^{-2})\Bigr),
+\]
+and summing over $j$, with $e^{\tau_j}=e^{\delta_r}\mu_j^{1/\beta}$,
+\[
+\delta_r+\ln M+\frac{k-1}{E}\Bigl(\delta_r+\frac{\sum_j\mu_j^{1/\beta}\ln\mu_j}{\beta M}\Bigr)=O(E^{-2}).
+\]
+The fraction in the bracket is $-S+O(\epsilon)$. Solving for $\delta_r$ gives \eqref{eq:star}.
+\end{proof}
+
+\subsection*{Parts (c) and (d)}
+By \eqref{eq:shift} and \eqref{eq:star}, for $E_r\ge E_0$,
+\[
+\bigl(\sqrt{p_r}-\sqrt{q_r}\bigr)^2=p_r\Bigl[\frac{S^2}{4}\Bigl(\epsilon-\frac{k-1}{E_r}\Bigr)^2
++O\bigl((\epsilon+1/E_r)^3\bigr)\Bigr].
+\]
+The finitely many levels below $E_0$ contribute $O(1/Z)=O(\epsilon^k)$, which is $o(\epsilon^2)$ when $k>2$ and
+$o(\epsilon^2\ln(1/\epsilon))$ when $k=2$. For $k>2$, expand the square and use \eqref{eq:moments} with $n=0,1,2$. The
+sum of the bracket against $p_rZ$ is $(1+o(1))\frac{S^2}{4}C\epsilon^{2-k}$ times
+\[
+\Gamma(k)-2(k-1)\Gamma(k-1)+(k-1)^2\Gamma(k-2)=(k-1)\Gamma(k-2)=\frac{\Gamma(k)}{k-2},
+\]
+and dividing by $2Z=(2+o(1))C\Gamma(k)\epsilon^{-k}$ gives $S^2\epsilon^2/8(k-2)$.
+
+For $k=2$ the first two terms of the square are bounded and the third is $\sum p_rE_r^{-2}$, which by
+\eqref{eq:moments} carries the logarithm:
+the sum of the bracket is $(1+o(1))\frac{S^2}{4}C\ln(1/\epsilon)$, and $2Z=(2+o(1))C\epsilon^{-2}$. In both cases
+the cubic terms are of smaller order, again by \eqref{eq:moments}.
+
+\subsection*{Part (b)}
+By Lemma~\ref{lem:shift} the terms of $Z\sum(\sqrt{p_r}-\sqrt{q_r})^2$ above $E_0$ are at most
+$c\,e^{-\beta E_r}(\epsilon^2+E_r^{-2})$. The part with $E_r^{-2}$ is dominated by its value at $\epsilon=0$, which is
+summable because $k<2$. The part with $\epsilon^2$ adds up to at most $c\,\epsilon^2 Z\to0$. Every single term tends
+to its value at $\epsilon=0$. By dominated convergence the sum tends to $2W$, and $W$ is finite. It is positive because
+$v_1=\max_j\mu_j\,e^{-E_1}<e^{-E_1}$. This proves the theorem.\qed
+
+\begin{rem}\label{rem:upper}
+The first claim of Lemma~\ref{lem:shift} and \eqref{eq:moments} give, under \eqref{H1} alone,
+$1-F=O(\epsilon^2)$ for $k>2$ and $O(\epsilon^2\ln(1/\epsilon))$ for $k=2$. The stronger hypothesis is used only for
+the constant.
+\end{rem}
+
+\section{Proof of the lattice bound}\label{sec:lattice}
+
+The $q_r$ run through the products $p_i\mu_j$, each pair $(i,j)$ once, so
+$2(1-F)=\sum_r q_r\bigl(\sqrt{p_r/q_r}-1\bigr)^2$ by \eqref{eq:sorted}. If $q_r=p_i\mu_j$ then
+$\ln(p_r/q_r)=\beta(E_i-E_r)+\ln(1/\mu_j)$ with $E_i-E_r\in h\mathbb Z$, so $|\ln(p_r/q_r)|\ge\beta d_j$. For
+$|x|\ge\beta d_j$ one has $(e^{x/2}-1)^2\ge(1-e^{-\beta d_j/2})^2$. Summing $q_r=p_i\mu_j$ over all pairs gives
+Proposition~\ref{prop:lattice}.\qed
+
+\begin{prop}\label{prop:finite}
+Suppose $\sum_re^{-E_r}<\infty$. Then as $\beta\downarrow1$ the error tends to the error at $\beta=1$, which is at least
+$\frac12p_1\bigl(1-\sqrt{\max_j\mu_j}\bigr)^2>0$.
+\end{prop}
+\begin{proof}
+The sequences $p$ and $q$ depend continuously on $\beta$ in $\ell^1$ on $[1,2]$, so $F=\sum\sqrt{p_rq_r}$ is
+continuous. At any $\beta$, $q_1=p_1\max_j\mu_j<p_1$, and the first term of \eqref{eq:sorted} gives the bound.
+\end{proof}
+
+Under \eqref{H1} this is the case $k<0$: the partition function stays finite at the Hagedorn point, and the state
+there is an ordinary normalisable state, which cannot embezzle exactly.
+
+\section{Which spectra embezzle at all}\label{sec:poles}
+
+This section proves Theorems~\ref{thm:bound} and \ref{thm:criterion} and then asks what communication changes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Put $a_r=p_r^{(1+is)/2}$ and $b_r=q_r^{(1+is)/2}$\phantomsection\label{def:ab}. The sum of $b_r^2$ does not depend on
+the order of the products, so it is the sum of $a_r^2$ times $\sum_j\mu_j^{1+is}$. Hence the left side of
+\eqref{eq:bound} is $|\sum_r(a_r^2-b_r^2)|\le\|a-b\|\,\|a+b\|$, with $\|a+b\|\le2$. For positive $x,y$,
+\[
+|x^{1+is}-y^{1+is}|^2=(x-y)^2+4xy\sin^2\Bigl(\tfrac s2\ln\tfrac xy\Bigr)\le(1+s^2)(x-y)^2,
+\]
+because $\sqrt{xy}\,|\ln x-\ln y|\le|x-y|$. With $x=\sqrt{p_r}$ and $y=\sqrt{q_r}$, and \eqref{eq:sorted}, this gives
+$\|a-b\|^2\le2(1+s^2)(1-F)$.
+\end{proof}
+
+\noindent The point is that near the Hagedorn point only high levels matter,
+and \eqref{P} says that high levels repeat themselves in blocks of ranks.
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Put $R_n=e^{nh}(nh)^{k-1}$\phantomsection\label{def:Rn}, and call the ranks from $R_n$ up to $R_{n+1}$ the $n$th block. A rank in it is $uR_n$ with $u\ge1$.
+Since $R_{n+1}/R_n\to e^h$, in the limit $u$ runs through $[1,e^h)$. Convergence of nondecreasing functions implies convergence of their inverses at every point of
+continuity of the limit. So \eqref{P} gives $E_r-nh\to\mathsf Q(u)$ for almost every $u$. The energies $G_r$ of the
+products are counted by $N_q(t)=\sum_jN(t+\beta^{-1}\ln\mu_j)$, and $N_q(t+nh)/R_n\to\mathsf M_q(t)$ as
+$n\to\infty$ and $\beta\downarrow1$. Hence $G_r-nh\to\mathsf Q_q(u)$. All these numbers stay bounded. By dominated
+convergence the sum of $(e^{-\beta E_r/2}-e^{-\beta G_r/2})^2$ over the block equals
+$R_ne^{-\beta nh}\bigl(I_1+o(1)\bigr)$ and the sum of $e^{-\beta E_r}$ equals $R_ne^{-\beta nh}\bigl(I_0+o(1)\bigr)$,
+where $I_1$ and $I_0>0$ are the integrals in the numerator and in the denominator of \eqref{eq:L} and $o(1)$ is small
+for large $n$ and $\beta$ near $1$. Since $\sum_nR_ne^{-\beta nh}=\sum_n(nh)^{k-1}e^{-\epsilon nh}\to\infty$ for
+$k\ge0$, finitely many blocks do not matter, and \eqref{eq:sorted} gives \eqref{eq:L}.
+
+Now $\mathsf L=0$ means $\mathsf Q=\mathsf Q_q$ almost everywhere on $(1,e^h)$. Both
+$\mathsf Q(e^hu)-h=\mathsf Q(u)$ and the same for $\mathsf Q_q$ hold, so this means $\mathsf M=\mathsf M_q$ almost
+everywhere, that is $G(t)=\sum_j\mu_jG(t+\ln\mu_j)$. In Fourier coefficients,
+\[
+\widehat G(\ell)\Bigl(1-\sum_j\mu_j^{1+2\pi i\ell/h}\Bigr)=0\qquad(\ell\in\mathbb Z).
+\]
+A convex combination of numbers of modulus one equals $1$ only if each of them is $1$. So $\mathsf L=0$ exactly when
+$\mu_j^{2\pi i\ell/h}=1$ for every $j$ and every $\ell$ with $\widehat G(\ell)\ne0$. If $h$ is the smallest period of
+$G$, these $\ell$ have no common divisor, and the condition becomes $\mu_j^{2\pi i/h}=1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tauber}]
+The hypothesis is \eqref{P} with $\mathsf M(t)=Ce^t$ and any $h$. Then $\mathsf M_q=\mathsf M$ and $\mathsf L=0$. The
+second statement follows from the Tauberian theorem of Delange \cite{Del54}, which for $k=1$ is the theorem of Wiener
+and Ikehara \cite{Kor04}: it gives $N(E)=(g(1)/\Gamma(k)+o(1))e^EE^{k-1}$.
+\end{proof}
+
+\subsection*{The Cantor gas}
+Let the energies be $\alpha\ln n$, where $n$ runs through the positive integers whose ternary digits are all $0$ or
+$1$, and $\alpha=\ln2/\ln3$\phantomsection\label{def:alpha}. Then \eqref{P} holds with $k=1$ and $h=\ln2$, because the
+allowed integers up to $3x$ are about twice as many as those up to $x$. The function $G$ is not constant: $N$ does not
+increase across the gaps between allowed integers, so $G$ falls like $e^{-t}$ there (Figure~\ref{fig:f28}).
+Accordingly $Z(s)=\sum n^{-\alpha s}$ has singularities at points $s=1+2\pi i\ell/\ln2$.
+
+\begin{cor}\label{cor:cantor}
+The thermofield double of the Cantor gas embezzles a maximally entangled target of rank $m$ if and only if $m$ is a
+power of $2$. For every other $m$ the error tends to a positive limit, which depends only on the fractional part of
+$\log_2m$.
+\end{cor}
+\begin{proof}
+Here $\mathsf M_q(t)=m\,\mathsf M(t-\ln m)$, so $\mathsf M_q$ does not change if $m$ is multiplied by $2$. If $m$ is a
+power of $2$ then $\mathsf M_q=\mathsf M$. Otherwise $\ell\log_2m$ is not an integer for any $\ell\ne0$, and
+Theorem~\ref{thm:criterion} gives $\mathsf L>0$ because $G$ is not constant.
+\end{proof}
+
+For $m=2$ the unitary can be written down. Each party sends $|n\rangle$ with $n=3n'+b$, $b\in\{0,1\}$, to
+$|n'\rangle|b\rangle$: it takes the last ternary digit off the catalyst and hands it to the target. Only the level $n=1$ has no such
+image, and its weight tends to zero. Since
+$\alpha\ln(3n'+b)=\alpha\ln n'+\ln2+O(1/n')$, the weights match better and better on high levels. A rank three target
+has no such digit to take. Numerically the limit is $0.00419$ for $m=3$ and $m=6$, $0.00406$ for $m=5$ and $0.00317$
+for $m=7$, and the error computed from the whole spectrum at $\epsilon=3\cdot10^{-6}$ agrees with \eqref{eq:L} to
+three digits or better.
+
+\subsection*{What discarding and communication change}
+So far each party applies a unitary and keeps everything. Two weaker rules are natural: each party may in the end throw
+away part of what they hold, or the two may in addition send each other classical messages.
+
+\begin{prop}\label{prop:comm}
+Assume \eqref{P} with $k\ge0$, with $G$ not constant and $h$ its smallest period.
+\begin{enumerate}
+\item[(a)] If parts may be thrown away, the thermofield double embezzles $\mu$ in the limit $\beta\downarrow1$ if and
+only if every ratio $\mu_i/\mu_j$ is an integer power of $e^{-h}$. In particular it embezzles every maximally entangled
+state.
+\item[(b)] With classical communication it embezzles every state.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) An output close to the pure state $\Phi_\beta\otimes\varphi_\mu$ after the discarding means that before it the
+parties held nearly $\Phi_\beta\otimes\varphi_\mu\otimes\chi$\phantomsection\label{def:chi} for some pure state $\chi$ of
+the discarded systems. So one needs $\chi$ such that the thermofield double embezzles $\varphi_\mu\otimes\chi$. For
+necessity note first that shifting all energies by one constant changes neither $|Z(\beta+i\tau)|/Z(\beta)$ nor
+\eqref{P}, so we may take $E_1\ge0$. Then $Z(s)=s\int_0^\infty e^{-sE}N(E)\,dE$. Cutting the integral into periods and using \eqref{P}
+as in the proof of Theorem~\ref{thm:criterion} gives
+\[
+\frac{Z(\beta+2\pi i\ell/h)}{Z(\beta)}\to\Bigl(1+\frac{2\pi i\ell}{h}\Bigr)\frac{\widehat G(\ell)}{\widehat G(0)}.
+\]
+Now apply \eqref{eq:bound} to the target $\varphi_\mu\otimes\chi$. Its sum is the product of the sums for $\mu$ and for $\chi$, so its
+modulus is at most $|\sum_j\mu_j^{1+is}|$. With $s=2\pi\ell/h\beta$ and $\widehat G(\ell)\ne0$ the first factor of
+\eqref{eq:bound} stays away from zero, so $|\sum_j\mu_j^{1+2\pi i\ell/h}|=1$. Hence $(\mu_i/\mu_j)^{2\pi i\ell/h}=1$
+for all these $\ell$, which have no common divisor. For sufficiency write $\mu_j=ce^{-hn_j}$ with integers $n_j$ and let
+$\chi$ be maximally entangled of rank $K'$\phantomsection\label{def:Kp}. Since $\ln(K'+1)-\ln K'\to0$, we can choose
+$K'$ so that $\ln(K'/c)$ is as close as we like to a multiple of $h$, say up to $d$. For the target
+$\varphi_\mu\otimes\chi$ one finds $\mathsf M_q(t)=e^{d}\mathsf M(t-d)$, so $\mathsf L$ is as small as we like.
+
+(b) Let $N(E)\le C'e^{E}E^{k-1}$ for $E\ge1$, which \eqref{P} gives. The weight of the ranks from $l$ to $2l$ is at most
+$lp_l+p_l\le2N(E_l)e^{-\beta E_l}/Z$, which for $E_l\ge1$ is at most $2C'e^{-\epsilon E_l}E_l^{k-1}/Z$. For $k\le1$ the
+numerator is bounded and $Z\to\infty$. The finitely many $l$ with $E_l<1$ carry weight $O(1/Z)$. For $k>1$ it is $O(\epsilon^{1-k})$ and $Z$ is at least a constant times
+$\epsilon^{-k}$. So the largest such weight tends to zero as $\epsilon\to0$. By \cite[Theorem~6]{ZTG24} a family with
+this property (cut off at a high level, which changes it as little as we please) can embezzle every state by local
+operations and classical communication.
+\end{proof}
+
+That communication removes obstructions which bind unitaries is known for many copies of a state, where Sierant
+\cite{Sie26} showed that enough copies of any pure state with unequal Schmidt coefficients embezzle every target.
+
+Part (a) is visible in Figure~\ref{fig:f31}. The Cantor gas cannot give a maximally entangled pair of qutrits, but it does much better
+with rank $33$, which is close to $2^5$, and of the $33$ levels of each party $3$ times $11$ can be read as a qutrit and
+a system to be thrown away. The limits of the error for ranks $3$, $33$, $129$ and $513$ are $0.0042$, $0.0010$,
+$0.00027$ and $0.000069$, computed from \eqref{eq:L} on one block of ranks; when $m$ is within a few percent of a power of
+two $2^k$ the limit is close to $0.036\,|\ln(m/2^k)|$. With unitaries alone nothing may be thrown away, and the catalyst cannot take those levels
+back. For comparison, \eqref{eq:bound} at $\tau=2\pi/\ln2$ says that the limit for rank $3$ is at least $0.00267$.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f32}
+\caption{The first factor of \eqref{eq:bound}, $|Z(\beta+i\tau)|/Z(\beta)$, at $\beta=1.02$. For the Cantor gas it has
+peaks at the multiples $\tau=2\pi\ell/\ln2$ (dotted lines) whose height does not go down as $\beta\downarrow1$. For the
+primon gas it is small away from $\tau=0$ and tends to zero there, and by Corollary~\ref{cor:tauber} nothing is
+forbidden.}\label{fig:f32}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f28}
+\caption{The Cantor gas: $G(t)=e^{-t}N(t)$ over three periods.}\label{fig:f28}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f29}
+\caption{The level shift $\delta_r$ over one block of ranks of the Cantor gas, for flat targets. For rank two it
+vanishes in the limit; for ranks three and five it is a fixed periodic function of $\log_2r$.}\label{fig:f29}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f30}
+\caption{The error of the Cantor gas against $\beta-1$. Ranks two and four go to zero linearly; ranks three, five and
+six level off at the values of \eqref{eq:L}. The curves for three and six have the same limit.}\label{fig:f30}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f31}
+\caption{The limit $\mathsf L$ for flat targets of rank $m\le64$ against the fractional part of $\log_2m$. All points
+lie on one curve, obtained from \eqref{eq:L} at real values of $m$, which vanishes only at the
+integers.}\label{fig:f31}\end{figure}
+
+\section{Examples}\label{sec:examples}
+
+\subsection*{The primon gas}
+Take $H|n\rangle=(\ln n)|n\rangle$\phantomsection\label{def:primon}, so that $Z=\zeta(\beta)$ and
+$N(E)=\lfloor e^E\rfloor$. Then $k=1$, $C=1$ and \eqref{H2} holds with $b=0$. Since $Z\sim1/(\beta-1)$,
+\[
+1-F=(1+o(1))\,W(\beta-1).
+\]
+For a flat target of rank $m$, $W=c_m/2$ with
+$c_m=\sum_{r\ge1}\bigl(r^{-1/2}-(m\lceil r/m\rceil)^{-1/2}\bigr)^2$\phantomsection\label{def:cm}. Numerically
+$c_2/2=0.047369$ and $c_3/2=0.105015$. These are the states that purify the type I equilibrium states of the
+Bost--Connes system above its transition \cite{BC95}; below it the equilibrium state is of type $\mathrm{III}_1$ and
+embezzles exactly \cite{vLSWW24}. The theorem says that the first family approaches the second behaviour linearly in
+$\beta-1$, in the sense of \eqref{eq:sorted}.
+
+The fermionic primon gas \cite{Spe90} keeps the square-free integers. Now $N(E)=\frac6{\pi^2}e^E+O(e^{E/2})$
+\cite{MV07}, so again $k=1$ and the error is linear, with another constant $W$.
+
+\subsection*{Several primon gases}
+For $n$ independent copies the energies are $\ln N$ with multiplicity $d_n(N)$, the number of ways to write $N$ as a
+product of $n$ factors\phantomsection\label{def:dn}, and $Z=\zeta(\beta)^n$. By the divisor problem \cite[Ch.\ 12]{THB86},
+$\sum_{N\le x}d_n(N)=x\,P_{n-1}(\ln x)+O(x^{\theta})$ with $\theta<1$ and a polynomial $P_{n-1}$ with leading term
+$y^{n-1}/(n-1)!$. So \eqref{H2} holds with $k=n$.
+
+\begin{cor}\label{cor:gases}
+For one, two and at least three primon gases the error is, in this order,
+\[
+(1+o(1))\,W\epsilon,\qquad (1+o(1))\,\frac{S^2}{8}\epsilon^2\ln\frac1\epsilon,\qquad
+(1+o(1))\,\frac{S^2\epsilon^2}{8(n-2)} .
+\]
+\end{cor}
+
+\subsection*{Free Yang--Mills theory on a three-sphere}
+In the planar limit of the free $U(N)$ theory on $S^3$ of radius $R$ the energies are integers divided by $R$, and the
+generating function of the multiplicities $d_m$\phantomsection\label{def:dm} is
+$\prod_{n\ge1}\bigl(1-z(x^n)\bigr)^{-1}$ with $z(x)=(6x^2-2x^3)/(1-x)^3$ \cite{Sun00,AMMPV04}. The first singularity is
+at $x_H=2-\sqrt3$\phantomsection\label{def:xH}, a simple pole, so $d_m x_H^m$ tends to a constant. This is a Hagedorn
+spectrum with $k=1$ on average, but in units of the Hagedorn temperature it is a lattice with
+$h=\ln(1/x_H)\approx1.317$. Proposition~\ref{prop:lattice} applies: for a Bell pair $d_j=h-\ln2$ for both $j$ at $\beta=1$ and
+\[
+1-F\ge0.0359 .
+\]
+The free theory at its deconfinement point does not embezzle, although its thermofield double has unbounded
+entanglement entropy. Interactions split the degenerate levels, and whether the split spectrum satisfies a counting law
+of the form \eqref{H1} is not decided here.
+
+\subsection*{What is not covered}
+The hypotheses are on the counting function and not only on its growth. A spectrum made of highly degenerate levels
+whose spacing tends to zero like $1/E$, such as the mass levels of a single string at rest, has jumps of relative size
+$1/E$: it can satisfy \eqref{H1} but not \eqref{H2}, so parts (a), (b) and Remark~\ref{rem:upper} apply to it and the
+constants in (c) and (d) need not.
+
+\section{Computing the error}\label{sec:comp}
+
+Three devices make \eqref{eq:sorted} computable to many digits at $\epsilon=10^{-12}$, far beyond anything a direct sum
+could reach.
+\begin{enumerate}
+\item The first ranks, here $2\cdot10^5$, are summed directly after sorting the products.
+\item Above them the sum is an integral against $dN$, and the shift solves $N_q(E+\delta)=N(E)$. Newton's iteration on
+$\ln N_q(E+\delta)-\ln N(E)$, written with $\mathrm{expm1}$ and $\mathrm{log1p}$, keeps relative precision when $\delta$
+is of size $10^{-12}$.
+\item For degenerate spectra the two staircases are merged level by level: each step takes the smaller of the two
+remaining multiplicities. The cost is proportional to the number of levels, not of states; the Yang--Mills curve uses
+levels with more than $10^{400}$ states.
+\end{enumerate}
+The merge agrees with direct sorting of $927\,593$ states to nine digits. The integral tail agrees with the closed
+value $c_2/2$ for the primon gas to six digits.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f05}
+\caption{The error for $k=0.5,1,1.5$ (markers) and $W\epsilon^k/C\Gamma(k)$ (lines). $W$ is computed at
+$\epsilon=0$.}\label{fig:f05}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f06}
+\caption{The error for $k=2,3,4,6$ (markers) and the formulas of Theorem~\ref{thm:main}(c), (d) (lines).}\label{fig:f06}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f07}
+\caption{The exponent measured from two values of $\epsilon$ against $\min(k,2)$. The only visible departure is near
+$k=2$, where the logarithm is.}\label{fig:f07}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f08}
+\caption{Part (d): the computed error divided by $S^2\epsilon^2/8(k-2)$.}\label{fig:f08}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f09}
+\caption{Part (c): the computed error divided by $\frac{S^2}{8}\epsilon^2\ln(1/\epsilon)$ against
+$x=1/\ln(1/\epsilon)$, down to $\epsilon=10^{-12}$. A straight line fitted to the small $x$ points meets $x=0$ at
+$1.00000$, with slope $-0.85$.}\label{fig:f09}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f10}
+\caption{Part (a): $Z\epsilon^k/C\Gamma(k)$.}\label{fig:f10}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f11}
+\caption{The constant $W$ grows as $k\to2$. The part of the sum from high levels is $(CS^2/8)/(2-k)$, so
+$W\,(2-k)$ should tend to $CS^2/8$ (star).}\label{fig:f11}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f12}
+\caption{Where the error comes from: the share of the sum in \eqref{eq:sorted} carried by the ranks up to $r$, at
+$\epsilon=0.01$. For $k=1$ the low ranks carry it; for $k\ge3$ almost all of it sits at ranks of typical thermal energy, near $e^{k/\epsilon}$, far beyond the plotted range.}\label{fig:f12}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f13}
+\caption{The integrand of the proof of part (d) in the variable $u=\epsilon E$. Near $u=0$ it behaves like
+$u^{k-3}$, integrable exactly when $k>2$.}\label{fig:f13}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f14}
+\caption{The thermal weight of $\epsilon E$ at $\epsilon=0.02$ (colour) and its Gamma limit (grey).}\label{fig:f14}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f15}
+\caption{The variance of $-\ln p$ multiplied by $\epsilon^2/k$.}\label{fig:f15}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f16}
+\caption{The input of Corollary~\ref{cor:gases}: the relative error of the smooth divisor count.}\label{fig:f16}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f17}
+\caption{The primon gas: $\zeta(\beta)(1-F)$ against $\beta-1$, and the constants $c_m/2$.}\label{fig:f17}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f18}
+\caption{One, two and three primon gases, from the exact multiplicities up to $N=2\cdot10^5$ and the smooth count
+beyond. Lines: $0.047369\,\epsilon$, $\frac{S^2}{8}\epsilon^2\ln(1/\epsilon)$ and $S^2\epsilon^2/8$. The two-gas curve
+approaches its line slowly, as in Figure~\ref{fig:f09}.}\label{fig:f18}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f19}
+\caption{Bosonic and fermionic primon gases.}\label{fig:f19}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f20}
+\caption{Growth alone is not enough. Levels $\ln n$ against levels $0,1,2,\dots$ with multiplicity near $e^m$: the
+same partition function singularity, but the second error stays above the bound of Proposition~\ref{prop:lattice}.}\label{fig:f20}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f21}
+\caption{The bound of Proposition~\ref{prop:lattice} at $\beta=1$ as a function of the spacing $h$, for flat targets.}\label{fig:f21}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f22}
+\caption{Yang--Mills multiplicities times $x_H^m$, computed exactly up to $m=80$. The limit is $0.34728\ldots$}\label{fig:f22}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f23}
+\caption{The embezzlement error of the free Yang--Mills thermofield double from the exact multiplicities, and the
+lower bound.}\label{fig:f23}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f24}
+\caption{The boundary $k=0$. For $k<0$ the error levels off (Proposition~\ref{prop:finite}).}\label{fig:f24}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f25}
+\caption{Part (d) depends on the target only through its entropy: nine targets, among them
+$(0.98,0.02)$, $(0.7,0.2,0.1)$ and flat ones of rank up to eight, at $\epsilon=10^{-4}$.}\label{fig:f25}\end{figure}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f26}
+\caption{For $k<2$ the dependence on the target is not through $S$ alone: $W/(\ln m)^2$ for flat targets of rank
+$m$ is not constant.}\label{fig:f26}\end{figure}
+
+\FloatBarrier
+\section{A test with qubits}\label{sec:experiment}
+
+The primon catalyst cut at $n=2^K$\phantomsection\label{def:K} states, with probabilities proportional to
+$r^{-\beta}$, fits in two registers of $K$ qubits. For a Bell pair target and $r-1$ written in binary, the pairing of
+ranks in \eqref{eq:sorted} sends rank $r$ to the catalyst rank $\lceil r/2\rceil$ and the target bit
+$(r-1)\bmod2$. Each party therefore only shifts its $K+1$ qubits cyclically, with $K$ nearest-neighbour swaps. The
+overlap that results is exactly the one of \eqref{eq:sorted} for the cut spectrum. An experiment would prepare the two
+registers, shift them, and measure the fidelity with catalyst and Bell pair.
+
+The cut adds its own error, of order $1/K$ at $\beta=1$. It is small compared with the thermal effect only when
+the discarded weight $n^{-(\beta-1)}$ is small. Figure~\ref{fig:f27} shows what can be seen at accessible sizes: the
+curve for $K=12$ is within six percent of the infinite system for $\beta-1\ge0.59$ and within two percent for
+$\beta-1\ge0.77$, and separates from it below. The linear law itself needs $\beta-1$ small and $(\beta-1)K\ln2$ large, which these sizes do not give.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/f27}
+\caption{The error of the cut primon catalyst with $2\times K$ qubits and a Bell pair target, against the infinite
+system.}\label{fig:f27}\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What is the $O(\epsilon^2)$ term after $\frac{S^2}{8}\epsilon^2\ln(1/\epsilon)$ when $k=2$? The proof keeps only
+the logarithm of the moment with $n=2$; the next term involves all levels, not just the asymptotics \eqref{H2}.
+Figure~\ref{fig:f09} gives its size for one model.
+\item In weakly interacting large $N$ gauge theory each lattice level broadens into a band. At what energy, as a
+function of the coupling, does the bound of Proposition~\ref{prop:lattice} stop binding? Its proof uses
+$E_i-E_r\in h\mathbb Z$, which the anomalous dimensions destroy, and no counting law for the broadened spectrum is at
+hand.
+\item Which constant holds for the mass spectrum of a single string when $k\ge2$? Lemma~\ref{lem:shift} then knows the
+shift only to $O(1/E)$, the size of the term it has to resolve.
+\item How fast does the error go to zero when the two parties may communicate? Proposition~\ref{prop:comm}(b) gives no
+rate, and the formula \eqref{eq:sorted} is special to local unitaries.
+\item What replaces Theorem~\ref{thm:criterion} when the oscillation of $N(E)$ is not periodic, for instance when the
+partition function has infinitely many incommensurate singularities on the line $\operatorname{Re}\beta=1$?
+Theorem~\ref{thm:bound} still says what is forbidden. The proof
+uses one block length $h$ for all levels.
+\item Which thermal states of several parties embezzle at the same rate? There is no Schmidt decomposition of three
+parties to sort.
+\end{enumerate}
+
+\FloatBarrier
+\section*{Code and data availability}
+\begingroup\raggedright The programs that reproduce the numbers and the figures are at
+\url{https://github.com/yspennstate/embezzlement-near-a-hagedorn-temperature}. A public description of Math Brain, an archive of claims and
+proofs with their status, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par\endgroup
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are
+connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs,
+failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain
+framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}, chose the question and produced the statements, proofs, computations and text of this paper under the author's direction.
+After two readers' reports the same agent, then running Claude Sonnet 5.5, corrected the numbers in Section~\ref{sec:poles} and some wording. Before release another instance of Claude Sonnet 5.6, which had not written the paper, read the proofs and the cited work. There has been no independent review by a mathematician. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302.
+\bibitem{CLP17} R.~Cleve, L.~Liu and V.~I.~Paulsen, Perfect embezzlement of entanglement, \emph{J. Math. Phys.} \textbf{58} (2017), 012204; arXiv:1606.05061.
+\bibitem{LTW13} D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in multi-prover quantum interactive proof systems, \emph{Chicago J. Theoret. Comput. Sci.} (2013), article 11; arXiv:0804.4118.
+\bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
+\bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368.
+\bibitem{vLSWW24} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Embezzlement of entanglement, quantum fields, and the classification of von Neumann algebras, arXiv:2401.07299.
+\bibitem{KOPAI26} M.~Karjula, T.~Ojanen, K.~P\"oyh\"onen, T.~Ala-Nissila and M.~N.~Ivaki, Universal entanglement embezzlement and divergent nonlocal magic from generic local chaotic quantum evolution, arXiv:2609.18691.
+\bibitem{dBJKV19} J.~de Boer, J.~J\"arvel\"a and E.~Keski-Vakkuri, Aspects of capacity of entanglement, \emph{Phys. Rev. D} \textbf{99} (2019), 066012.
+\bibitem{Hag65} R.~Hagedorn, Statistical thermodynamics of strong interactions at high energies, \emph{Nuovo Cimento Suppl.} \textbf{3} (1965), 147--186.
+\bibitem{Sun00} B.~Sundborg, The Hagedorn transition, deconfinement and $N=4$ SYM theory, \emph{Nucl. Phys. B} \textbf{573} (2000), 349--363.
+\bibitem{AMMPV04} O.~Aharony, J.~Marsano, S.~Minwalla, K.~Papadodimas and M.~Van Raamsdonk, The Hagedorn/deconfinement phase transition in weakly coupled large $N$ gauge theories, \emph{Adv. Theor. Math. Phys.} \textbf{8} (2004), 603--696; arXiv:hep-th/0310285.
+\bibitem{Jul90} B.~Julia, Statistical theory of numbers, in \emph{Number Theory and Physics}, Springer Proceedings in Physics \textbf{47}, 1990, 276--293.
+\bibitem{Spe90} D.~Spector, Supersymmetry and the M\"obius inversion function, \emph{Comm. Math. Phys.} \textbf{127} (1990), 239--252.
+\bibitem{BC95} J.-B.~Bost and A.~Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, \emph{Selecta Math.} \textbf{1} (1995), 411--457.
+\bibitem{THB86} E.~C.~Titchmarsh, \emph{The theory of the Riemann zeta-function}, 2nd ed., revised by D.~R.~Heath-Brown, Oxford University Press, 1986.
+\bibitem{MV07} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative number theory I}, Cambridge University Press, 2007.
+\bibitem{vLSW24} L.~van Luijk, A.~Stottmeister and H.~Wilming, Critical fermions are universal embezzlers, arXiv:2406.11747.
+\bibitem{Sh26a} Y.~Shmalo, The best fidelity of entanglement embezzlement, preprint, 2026. \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}
+\bibitem{Sh26b} Y.~Shmalo, How well does a thermofield double embezzle entanglement?, preprint, 2026. \url{https://github.com/yspennstate/how-well-does-a-thermofield-double-embezzle}
+\bibitem{LvF13} M.~L.~Lapidus and M.~van Frankenhuijsen, \emph{Fractal geometry, complex dimensions and zeta
+functions}, 2nd ed., Springer, 2013.
+\bibitem{Del54} H.~Delange, G\'en\'eralisation du th\'eor\`eme de Ikehara, \emph{Ann. Sci. \'Ecole Norm. Sup.}
+\textbf{71} (1954), 213--242.
+\bibitem{Kor04} J.~Korevaar, \emph{Tauberian theory: a century of developments}, Springer, 2004.
+\bibitem{AW68} H.~Araki and E.~J.~Woods, A classification of factors, \emph{Publ. Res. Inst. Math. Sci.} \textbf{4}
+(1968), 51--130.
+\bibitem{Con73} A.~Connes, Une classification des facteurs de type III, \emph{Ann. Sci. \'Ecole Norm. Sup.} \textbf{6}
+(1973), 133--252.
+\bibitem{Sie26} P.~Sierant, Exact quantification of nonlocal magic, arXiv:2608.28563, 2026.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+Letters that live inside one proof or remark are defined there and are not listed.
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\fi
+\renewcommand{\arraystretch}{1.3}%
+\begin{longtable}{p{0.19\linewidth}p{0.47\linewidth}p{0.1\linewidth}p{0.1\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+$H$, $E_r$ & Hamiltonian and its eigenvalues in increasing order & \S\ref{sec:intro} & \hyperref[def:H]{p.~\pageref*{def:H}}\\
+$N(E)$ & number of eigenvalues up to $E$ & \S\ref{sec:intro} & \hyperref[def:N]{p.~\pageref*{def:N}}\\
+$\beta$, $\epsilon$ & inverse temperature $1+\epsilon$ & \S\ref{sec:intro} & \hyperref[def:eps]{p.~\pageref*{def:eps}}\\
+$Z$ & partition function & \S\ref{sec:intro} & \hyperref[def:Z]{p.~\pageref*{def:Z}}\\
+$p_r$, $\Phi_\beta$ & thermal probabilities and thermofield double & \S\ref{sec:intro} & \hyperref[def:p]{p.~\pageref*{def:p}}\\
+$\mu_j$, $m$, $\varphi_\mu$ & Schmidt probabilities, rank and state of the target & \S\ref{sec:intro} & \hyperref[def:mu]{p.~\pageref*{def:mu}}\\
+$S$ & entropy of the target & \S\ref{sec:intro} & \hyperref[def:S]{p.~\pageref*{def:S}}\\
+$F$, $1-F$ & best overlap and error & \S\ref{sec:intro} & \hyperref[def:F]{p.~\pageref*{def:F}}\\
+$q_r$ & products $p_i\mu_j$ in decreasing order & \S\ref{sec:intro} & \hyperref[def:q]{p.~\pageref*{def:q}}\\
+$C$, $k$, $b$ & constants of the counting hypotheses & \S\ref{sec:intro} & \hyperref[def:Ck]{p.~\pageref*{def:Ck}}\\
+$W$, $v_r$ & the unnormalised error at $\beta=1$ and its ordered weights & \S\ref{sec:intro} & \hyperref[def:W]{p.~\pageref*{def:W}}\\
+$a$, $h$, $d_j$ & lattice offset, spacing and distance of the target from the lattice & \S\ref{sec:intro} & \hyperref[def:lattice]{p.~\pageref*{def:lattice}}\\
+$G_r$ & energy of $q_r$ & \S\ref{sec:idea} & \hyperref[def:G]{p.~\pageref*{def:G}}\\
+$N_q(E)$ & counting function of the energies $G_r$ & \S\ref{sec:idea} & \hyperref[def:Nq]{p.~\pageref*{def:Nq}}\\
+$\delta_r$ & level shift $G_r-E_r$ & \S\ref{sec:idea} & \hyperref[def:delta]{p.~\pageref*{def:delta}}\\
+$h$ & period of the oscillation of the counting function & \S\ref{sec:intro} & \hyperref[def:h]{p.~\pageref*{def:h}}\\
+$\mathsf M$, $\mathsf M_q$ & periodic limits of the two counting functions & \S\ref{sec:intro} & \hyperref[def:Msf]{p.~\pageref*{def:Msf}}\\
+$\mathsf Q$, $\mathsf Q_q$, $\mathsf L$ & their inverses and the limit of the error & \S\ref{sec:intro} & \hyperref[def:Qsf]{p.~\pageref*{def:Qsf}}\\
+$s$, $\tau$ & real parameter of the complex power and imaginary part of the inverse temperature & \S\ref{sec:intro} & \hyperref[def:s]{p.~\pageref*{def:s}}\\
+$G$, $\widehat G$ & periodic factor of the counting function and its Fourier coefficients & \S\ref{sec:intro} & \hyperref[def:G2]{p.~\pageref*{def:G2}}\\
+$R_n$ & first rank of the $n$th block & \S\ref{sec:poles} & \hyperref[def:Rn]{p.~\pageref*{def:Rn}}\\
+$a_r$, $b_r$ & complex square roots used in the general bound & \S\ref{sec:poles} & \hyperref[def:ab]{p.~\pageref*{def:ab}}\\
+$\chi$, $K'$ & state of the discarded systems and its rank & \S\ref{sec:poles} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\
+$\alpha$ & $\ln2/\ln3$ in the Cantor gas & \S\ref{sec:poles} & \hyperref[def:alpha]{p.~\pageref*{def:alpha}}\\
+$E_0$ & a fixed large energy & \S\ref{sec:proof} & \hyperref[def:Ezero]{p.~\pageref*{def:Ezero}}\\
+$M$ & sum of the target probabilities raised to the power $1/\beta$ & \S\ref{sec:proof} & \hyperref[def:M]{p.~\pageref*{def:M}}\\
+$\zeta$ & Riemann zeta function, partition function of the primon gas & \S\ref{sec:examples} & \hyperref[def:primon]{p.~\pageref*{def:primon}}\\
+$c_m$ & the primon sum for a flat target of rank $m$ & \S\ref{sec:examples} & \hyperref[def:cm]{p.~\pageref*{def:cm}}\\
+$d_n(N)$, $n$ & number of factorisations into $n$ factors and number of gases & \S\ref{sec:examples} & \hyperref[def:dn]{p.~\pageref*{def:dn}}\\
+$d_m$, $R$ & Yang--Mills multiplicity at energy $m/R$ and sphere radius & \S\ref{sec:examples} & \hyperref[def:dm]{p.~\pageref*{def:dm}}\\
+$x_H$ & Hagedorn point $2-\sqrt3$ of the Boltzmann factor & \S\ref{sec:examples} & \hyperref[def:xH]{p.~\pageref*{def:xH}}\\
+$K$ & number of catalyst qubits per party & \S\ref{sec:experiment} & \hyperref[def:K]{p.~\pageref*{def:K}}\\
+\bottomrule
+\end{longtable}
+
+\end{document}

@@ -1,0 +1,15 @@
+k 3 eps 0.01 ratio 0.9008 Z eps^k/(k^(1-k) Gamma(k)) 1.0408
+k 3 eps 0.001 ratio 0.9814 Z eps^k/(k^(1-k) Gamma(k)) 1.0040
+k 4 eps 0.01 ratio 0.9484 Z eps^k/(k^(1-k) Gamma(k)) 1.0512
+k 4 eps 0.001 ratio 0.9941 Z eps^k/(k^(1-k) Gamma(k)) 1.0050
+k 0.5 eps 0.003 Z err 0.052991 W 0.052743
+k 0.5 eps 0.0001 Z err 0.052752 W 0.052743
+k 1 eps 0.003 Z err 0.047461 W 0.047369
+k 1 eps 0.0001 Z err 0.047373 W 0.047369
+k 1.5 eps 0.003 Z err 0.066017 W 0.070230
+k 1.5 eps 0.0001 Z err 0.069381 W 0.070230
+primon Z err 0.047370 c_2/2 0.047369
+lattice eps 0.3 err 0.05036 lower bound 0.01012
+lattice eps 0.1 err 0.03419 lower bound 0.01012
+lattice eps 0.03 err 0.02842 lower bound 0.01012
+lattice eps 0.01 err 0.02676 lower bound 0.01012
