@@ -1,5 +1,7 @@
 # Embezzlement of entanglement near a Hagedorn temperature
 
+Paper: [main.pdf](main.pdf)
+
 main.tex, main.pdf: the paper. hag.py: the error for every spectrum used (model spectra, primon gases, lattices, Yang-Mills).
 
     python selftest.py      # checks against closed values
